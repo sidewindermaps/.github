@@ -1,32 +1,40 @@
 # Sidewinder Maps
 
-**Routing for people, not just cars.**
+We develop [Sidewinder](https://github.com/sidewindermaps/sidewinder), an open-source
+routing engine written in Rust. It plans trips by bike, on foot, by public
+transit and by car using OpenStreetMap and GTFS.
 
-Sidewinder Maps builds open-source routing software in Rust for getting around cities on a bike, on foot, by public transit, and by car — built on OpenStreetMap, Copernicus elevation data, and GTFS.
+A bus stop can be just across the street and still take several minutes
+to reach on foot. The nearest crossing might be at the end of the block.
 
-## Open Source
+On busy streets, Sidewinder tracks which side a pedestrian is on, even
+when OpenStreetMap represents the road and both sidewalks with a single
+line. The transit planner uses the resulting walking time to decide
+which departures are within reach.
 
-| Repository | What it is |
-|---|---|
-| [`sidewindermaps/sidewinder`](https://github.com/sidewindermaps/sidewinder) | Single-binary Rust routing engine (`sidewinder-osm`, `core`, `build`, `transit`, `server`, `cli`). Compiles any `.osm.pbf` extract into a memory-mapped graph and serves a `/v1` HTTP API. |
+For cycling, the engine reads bike lanes and tracks in each direction of
+travel. Riders can adjust how much of a detour they're willing to make
+for a protected lane or a crossing with a traffic light.
 
-What the engine handles out of the box:
+## Running Sidewinder
 
-- **Direction-aware bike infrastructure** — contraflow lanes, one-side tracks, painted vs. protected lanes, buffers, and surface quality.
-- **Busy crossings & traffic signals** — priced during search and returned with street class, lane counts, and speed limits.
-- **Walking-side modeling** — state-expanded pedestrian routing that stays on one side of busy roads and accounts for unsignaled crossings.
-- **Exact turn-aware CH & custom profiles** — Turn-Table CCH for sub-millisecond to low-millisecond queries on built-in profiles, plus CCH potentials and on-demand customization for per-request profiles.
-- **Built-in GTFS transit** — RAPTOR transit routing paired with the rider's exact bike or walk profile for access and egress.
-- **Single static binary** — hot/cold Hilbert-ordered memory-mapped graphs (`.swmap`), Docker & systemd ready.
+The graph builder, command-line router and HTTP server ship in one binary.
+The [quick start](https://github.com/sidewindermaps/sidewinder#quick-start)
+uses a small OpenStreetMap extract from St. Louis. You can use your own
+extract and add Copernicus elevation data and local transit schedules.
 
-See the [API reference](https://github.com/sidewindermaps/sidewinder/blob/main/docs/API.md), [architecture overview](https://github.com/sidewindermaps/sidewinder/blob/main/docs/ARCHITECTURE.md), and [reproducible benchmarks](https://github.com/sidewindermaps/sidewinder/blob/main/docs/BENCHMARKS.md) inside `sidewindermaps/sidewinder`.
+* [HTTP API](https://github.com/sidewindermaps/sidewinder/blob/main/docs/API.md)
+* [Engine architecture](https://github.com/sidewindermaps/sidewinder/blob/main/docs/ARCHITECTURE.md)
+* [Benchmarks](https://github.com/sidewindermaps/sidewinder#performance) and [comparisons with other routers](https://github.com/sidewindermaps/sidewinder/blob/main/docs/BENCHMARKS.md)
 
-## Hosted API
+We also run the engine worldwide at [sidewinder.city](https://sidewinder.city).
+Our hosted service includes place search, geocoding and vector tiles for
+cycling and walking.
 
-[**sidewinder.city**](https://sidewinder.city) runs the open-source engine worldwide with continuously updated OpenStreetMap extracts, elevation, and GTFS timetables — alongside hosted place search, geocoding, and cycling/walking vector map tiles.
+## License and contact
 
-## Licensing & Contact
+Sidewinder is available under [AGPL-3.0-only](https://github.com/sidewindermaps/sidewinder/blob/main/LICENSE).
+For [commercial licensing](https://github.com/sidewindermaps/sidewinder/blob/main/LICENSE-COMMERCIAL.md),
+email [hello@sidewinder.city](mailto:hello@sidewinder.city).
 
-- **Open source:** GNU Affero General Public License v3.0 (`AGPL-3.0-only`).
-- **Commercial licensing:** Available for proprietary embedding or hosted services without AGPL-3.0 obligations — email `hello@sidewinder.city`.
-- **Security:** Please report vulnerabilities through GitHub Private Vulnerability Reporting on the relevant repository.
+Please [report security issues privately](https://github.com/sidewindermaps/sidewinder/security/advisories/new) on GitHub.
