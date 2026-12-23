@@ -10,12 +10,14 @@ Built-in profiles compile into Turn-Table Customizable Contraction Hierarchies (
 
 On a 6-CPU Linux `arm64` Missouri extract (2.07M junctions, no elevation, warm HTTP p50), Sidewinder is faster than OSRM CH, GraphHopper CH/LM, and Valhalla across most single-route, custom-profile, and small-matrix workloads while using a fraction of the build time and memory:
 
-| Workload | Sidewinder (slim) | OSRM CH | GraphHopper CH / LM | Valhalla |
+| Workload | Sidewinder | OSRM CH | GraphHopper | Valhalla |
 |---|---:|---:|---:|---:|
-| Car (`5` / `60` / `467 km`) | **0.39 / 0.65 / 1.55 ms** | 0.44 / 1.01 / 2.24 ms | 1.19 / 2.23 / 3.39 ms (CH) | 5.88 / 10.4 / 17.1 ms |
-| Bike `direct` (`8` / `124` / `508 km`) | 0.71 / **1.46** / **3.29 ms** | **0.62** / 2.29 / 5.75 ms | 1.43 / 2.88 / 6.19 ms (CH) | 10.8 / 113 / 424 ms |
-| Custom bike (`8` / `124` / `508 km`) | **1.84 / 66.0 / 146 ms** | — | 7.86 / 96.8 / 403 ms (LM) | 11.0 / 103 ms / — |
-| Build time (6 CPUs) & warm RSS | **21.7 s, 721 MiB** (37.9 s, 905 MiB w/ 2 `.tt`) | 283 s, 1.20 GiB (1 prof) | 97–338 s, 2.7–3.0 GiB | 61.5 s, 4.66 GiB |
+| Car, 467 km | **1.55 ms** | 2.24 ms | 3.39 ms (CH) | 17.1 ms |
+| Bike direct, 8 km | 0.71 ms | **0.62 ms** | 1.43 ms (CH) | 10.8 ms |
+| Bike direct, 508 km | **3.29 ms** | 5.75 ms | 6.19 ms (CH) | 424 ms |
+| Custom bike, 8 km | **1.84 ms** | — | 7.86 ms (LM) | 11.0 ms |
+| Build time (6 CPUs) | **21.7 s** (37.9 s w/ 2 `.tt`) | 283 s (bike) | 97.4 s (bike+foot) | 61.5 s |
+| Warm RSS | **721 MiB** (905 MiB w/ 2 `.tt`) | 1,202 MiB | 3,032 MiB | 4,661 MiB |
 
 For cycling and walking, the engine parses bike infrastructure per travel direction (contraflow lanes, one-side tracks, painted vs. protected lanes, buffers, and surface quality) and prices busy roads and unsignalized crossings during search, returning signal status, road class, lane count, and speed limit on each busy crossing. On moderate and busy streets, the walking search tracks which side of the road a pedestrian is on even when OpenStreetMap maps the road as a single centerline. Public transit uses built-in RAPTOR over compiled GTFS feeds, paired with the caller's actual bike or walk profile at both ends.
 
